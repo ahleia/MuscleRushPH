@@ -1,0 +1,39 @@
+[
+    {
+        "id": 1,
+        "name": "Qiumi Double Chocolate",
+        "price": "1399.00",
+        "image": "images2/doublechoco.png"
+    },
+    {
+        "id": 2,
+        "name": "Qiumi Milk Chocolate",
+        "price": "1399.00",
+        "image": "images2/milk.png"
+    },
+    {
+        "id": 3,
+        "name": "Qiumi Strawberry",
+        "price": "1399.00",
+        "image": "images2/straw.png"
+    },
+    {
+        "id": 4,
+        "name": "Creatine Monohydrate",
+        "price": "1399.00",
+        "image": "images2/CreatineMono.png"
+    },
+    {
+        "id": 5,
+        "name": "Athlene",
+        "price": "1399.00",
+        "image": "images2/athlene.png"
+    },
+    
+    {
+        "id": 6,
+        "name": "Micronized Creatine",
+        "price": "1399.00",
+        "image": "images2/micronizedcrea.png"
+    }
+]

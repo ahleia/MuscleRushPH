@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 40px;
+      background-color: grey;
+    }
+
+    .container {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    form {
+      flex: 1 1 400px;
+      background-color: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .summary {
+      flex: 1 1 300px;
+      background-color: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      height: fit-content;
+    }
+
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px;
+      width: 100%;
+      background-color: #4CAF50;
+      color: white;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .summary h3 {
+      margin-top: 0;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 10px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+    }
+
+    .total {
+      font-weight: bold;
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Checkout Form -->
+    <form action="/submit" method="POST">
+      <h2>Muscle Rush Checkout Page</h2>
+
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="address">Street Address:</label>
+      <input type="text" id="address" name="address" required>
+
+      <label for="region">Select Region:</label>
+      <select id="region" name="region" required>
+        <option value="">-- Select Region --</option>
+        <option value="NCR">National Capital Region (NCR)</option>
+        <option value="CAR">Cordillera Administrative Region (CAR)</option>
+        <option value="Region I">Ilocos Region (Region I)</option>
+        <option value="Region II">Cagayan Valley (Region II)</option>
+        <option value="Region III">Central Luzon (Region III)</option>
+        <option value="Region IV-A">CALABARZON (Region IV-A)</option>
+        <option value="MIMAROPA">MIMAROPA Region</option>
+        <option value="Region V">Bicol Region (Region V)</option>
+        <option value="Region VI">Western Visayas (Region VI)</option>
+        <option value="Region VII">Central Visayas (Region VII)</option>
+        <option value="Region VIII">Eastern Visayas (Region VIII)</option>
+        <option value="Region IX">Zamboanga Peninsula (Region IX)</option>
+        <option value="Region X">Northern Mindanao (Region X)</option>
+        <option value="Region XI">Davao Region (Region XI)</option>
+        <option value="Region XII">SOCCSKSARGEN (Region XII)</option>
+        <option value="Region XIII">Caraga Region (Region XIII)</option>
+        <option value="BARMM">Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)</option>
+      </select>
+
+      <button type="submit">Place Order</button>
+    </form>
+
+    <!-- Order Summary -->
+    <div class="summary">
+      <h3>Order Summary</h3>
+      <!-- Dynamic content will be inserted here -->
+    </div>
+  </div>
+
+  <!-- Dynamic Cart Script -->
+  <script>
+  function formatPHP(amount) {
+    return "₱" + amount.toFixed(2);
+  }
+
+  function renderOrderSummary() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const container = document.querySelector(".summary");
+    const summaryItems = document.createElement("div");
+    summaryItems.id = "summary-items";
+
+    let total = 0;
+
+    cart.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "summary-item";
+
+      const name = document.createElement("span");
+      name.textContent = `${item.name} x${item.quantity}`;
+
+      const price = document.createElement("span");
+      price.textContent = formatPHP(item.price * item.quantity);
+
+      row.appendChild(name);
+      row.appendChild(price);
+      summaryItems.appendChild(row);
+
+      total += item.price * item.quantity;
+    });
+
+    const shippingCost = 100;
+    total += shippingCost;
+
+    const shippingRow = document.createElement("div");
+    shippingRow.className = "summary-item";
+    shippingRow.innerHTML = `<span>Shipping</span><span>${formatPHP(shippingCost)}</span>`;
+
+    const totalRow = document.createElement("div");
+    totalRow.className = "summary-item total";
+    totalRow.innerHTML = `<span>Total</span><span>${formatPHP(total)}</span>`;
+
+    container.innerHTML = "<h3>Order Summary</h3>";
+    container.appendChild(summaryItems);
+    container.appendChild(shippingRow);
+    container.appendChild(totalRow);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderOrderSummary();
+
+    const form = document.querySelector("form");
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); // Prevent actual submission
+      alert("Thank you for purchasing our product!");
+      localStorage.removeItem("cart"); // Optional: clear cart
+      window.location.href = "/Homepage.html"; // Change to your homepage path if different
+    });
+  });
+</script>
+</body>
+</html>
